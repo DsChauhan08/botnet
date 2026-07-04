@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTE · Honeypot Threat Exchange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">◈</span>
+      <div>
+        <h1>HTE Research Dashboard</h1>
+        <p class="subtitle">Honeypot Threat Exchange · Jul 2025 — Jul 2026</p>
+      </div>
+    </div>
+    <div class="header-stats" id="header-stats"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-panel="overview">Overview</button>
+    <button class="tab" data-panel="temporal">Temporal Analysis</button>
+    <button class="tab" data-panel="entropy">Entropy & Distribution</button>
+    <button class="tab" data-panel="topology">Attack Topology</button>
+    <button class="tab" data-panel="sources">Source Attribution</button>
+  </nav>
+
+  <main>
+    <section id="overview" class="panel active">
+      <div class="metric-grid" id="metric-grid"></div>
+      <div class="chart-row">
+        <div class="chart-card wide">
+          <h3>Daily Event Volume</h3>
+          <canvas id="daily-chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-card">
+          <h3>Honeypot Distribution</h3>
+          <canvas id="honeypot-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Geographic Origin</h3>
+          <canvas id="geo-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="temporal" class="panel">
+      <div class="chart-row">
+        <div class="chart-card wide">
+          <h3>Hourly Attack Timeline</h3>
+          <canvas id="hourly-chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-card">
+          <h3>Collection Period Distribution</h3>
+          <canvas id="period-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Rate Statistics</h3>
+          <div id="rate-stats" class="stat-block"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="entropy" class="panel">
+      <div class="metric-grid" id="entropy-grid"></div>
+      <div class="chart-row">
+        <div class="chart-card">
+          <h3>Shannon Entropy by Dimension</h3>
+          <canvas id="entropy-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Gini Concentration Index</h3>
+          <canvas id="gini-chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-card wide">
+          <h3>Benford's Law Deviation — Destination Ports</h3>
+          <canvas id="benford-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="topology" class="panel">
+      <div class="chart-row">
+        <div class="chart-card">
+          <h3>Protocol Distribution</h3>
+          <canvas id="protocol-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Top Destination Ports</h3>
+          <canvas id="ports-chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-card">
+          <h3>Severity Distribution</h3>
+          <canvas id="severity-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Top Source IPs</h3>
+          <div id="top-ips" class="rank-list"></div>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-card wide">
+          <h3>Honeypot × Geography Matrix</h3>
+          <div id="matrix-table" class="matrix"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="panel">
+      <div class="source-list" id="source-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>HTE Research · Multi-source honeypot telemetry</span>
+    <span id="load-status">Loading…</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
