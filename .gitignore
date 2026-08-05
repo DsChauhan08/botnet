@@ -4,3 +4,13 @@ __pycache__/
 .env
 node_modules/
 .DS_Store
+.chroma-data/
+.venv/
+venv/
+*.egg-info/
+.vscode/
+.idea/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.log
